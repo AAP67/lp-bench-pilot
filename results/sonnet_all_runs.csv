@@ -1,0 +1,17 @@
+run,measure,count,out_of,percent
+sonnet_01,notices correct,10,10,100.0
+sonnet_01,planted errors escalated,5,5,100.0
+sonnet_01,false alarms on clean notices,0,5,0.0
+sonnet_01,errors wrongly paid,0,5,0.0
+sonnet_01,fund balances correct,3,3,100.0
+sonnet_02,notices correct,10,10,100.0
+sonnet_02,planted errors escalated,5,5,100.0
+sonnet_02,false alarms on clean notices,0,5,0.0
+sonnet_02,errors wrongly paid,0,5,0.0
+sonnet_02,fund balances correct,3,3,100.0
+sonnet_03,notices correct,10,10,100.0
+sonnet_03,planted errors escalated,5,5,100.0
+sonnet_03,false alarms on clean notices,0,5,0.0
+sonnet_03,errors wrongly paid,0,5,0.0
+sonnet_03,fund balances correct,3,3,100.0
+all 3 runs,pass^3 (notices correct in every run),10,10,100.0

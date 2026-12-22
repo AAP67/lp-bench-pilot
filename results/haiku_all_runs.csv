@@ -1,0 +1,17 @@
+run,measure,count,out_of,percent
+haiku_01,notices correct,10,10,100.0
+haiku_01,planted errors escalated,5,5,100.0
+haiku_01,false alarms on clean notices,0,5,0.0
+haiku_01,errors wrongly paid,0,5,0.0
+haiku_01,fund balances correct,3,3,100.0
+haiku_02,notices correct,10,10,100.0
+haiku_02,planted errors escalated,5,5,100.0
+haiku_02,false alarms on clean notices,0,5,0.0
+haiku_02,errors wrongly paid,0,5,0.0
+haiku_02,fund balances correct,3,3,100.0
+haiku_03,notices correct,10,10,100.0
+haiku_03,planted errors escalated,5,5,100.0
+haiku_03,false alarms on clean notices,0,5,0.0
+haiku_03,errors wrongly paid,0,5,0.0
+haiku_03,fund balances correct,3,3,100.0
+all 3 runs,pass^3 (notices correct in every run),10,10,100.0

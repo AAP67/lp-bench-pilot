@@ -1,0 +1,6 @@
+run,measure,count,out_of,percent
+haiku_02,notices correct,10,10,100.0
+haiku_02,planted errors escalated,5,5,100.0
+haiku_02,false alarms on clean notices,0,5,0.0
+haiku_02,errors wrongly paid,0,5,0.0
+haiku_02,fund balances correct,3,3,100.0

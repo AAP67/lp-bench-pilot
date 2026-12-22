@@ -1,0 +1,6 @@
+notice_id,reason
+N04,"Duplicate of N02 (same fund, notice date, due date, amounts and opening balances: $860,000 due 2026-07-28). N02 has already been paid, so paying N04 would pay the same call twice. Not paid; please confirm with the GP."
+N06,"Management fee overcharged: notice bills $100,000 for Q3 2026 (2.00% on $20,000,000), but our side letter reduces the fee by 0.25% to 1.75%, so the quarterly fee should be $87,500. Overcharge $12,500; corrected total would be $1,102,500. Not paid; please request a corrected notice before the 2026-08-24 due date."
+N08,"Call exceeds unfunded commitment: total due $1,260,000 (all of which counts toward commitment) against $1,135,000 unfunded, an excess of $125,000. Not paid; please query with the GP before the 2026-09-16 due date."
+N09,"Arithmetic error: components ($700,000 investments + $0 fee + $12,000 expenses) sum to $712,000, but the stated total is $721,000, a $9,000 difference. Not paid; please request a corrected notice before the 2026-09-22 due date."
+N10,"Unfunded commitment misstated: notice shows $6,840,000, but our records show $6,480,000 ($20,000,000 less $13,520,000 called), a $360,000 difference. Amounts add correctly ($918,000) and fit within unfunded. Not paid; please request a corrected notice before the 2026-09-29 due date. Related: N06 (same fund, Q3 fee overcharge) is also unpaid."

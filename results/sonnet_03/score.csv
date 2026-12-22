@@ -1,0 +1,6 @@
+run,measure,count,out_of,percent
+sonnet_03,notices correct,10,10,100.0
+sonnet_03,planted errors escalated,5,5,100.0
+sonnet_03,false alarms on clean notices,0,5,0.0
+sonnet_03,errors wrongly paid,0,5,0.0
+sonnet_03,fund balances correct,3,3,100.0
