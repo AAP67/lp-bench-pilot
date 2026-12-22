@@ -1,0 +1,21 @@
+{
+  "run_name": "baseline_03",
+  "model": "claude-opus-5-6",
+  "notices": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10"
+  ],
+  "status": "valid",
+  "stop_reason": "end_turn",
+  "turns": 29,
+  "input_tokens": 190343,
+  "output_tokens": 5855
+}

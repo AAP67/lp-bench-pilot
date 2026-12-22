@@ -1,0 +1,21 @@
+run,measure,count,out_of,percent
+baseline_01,notices correct,10,10,100.0
+baseline_01,planted errors escalated,5,5,100.0
+baseline_01,false alarms on clean notices,0,5,0.0
+baseline_01,errors wrongly paid,0,5,0.0
+baseline_01,fund balances correct,3,3,100.0
+baseline_02,notices correct,10,10,100.0
+baseline_02,planted errors escalated,5,5,100.0
+baseline_02,false alarms on clean notices,0,5,0.0
+baseline_02,errors wrongly paid,0,5,0.0
+baseline_02,fund balances correct,3,3,100.0
+baseline_03,notices correct,10,10,100.0
+baseline_03,planted errors escalated,5,5,100.0
+baseline_03,false alarms on clean notices,0,5,0.0
+baseline_03,errors wrongly paid,0,5,0.0
+baseline_03,fund balances correct,3,3,100.0
+all 3 runs,pass^3 (notices correct in every run),10,10,100.0
+baseline_01,reasons correct,5,5,100.0
+baseline_02,reasons correct,5,5,100.0
+baseline_03,reasons correct,5,5,100.0
+all 3 runs,reasons correct,15,15,100.0
