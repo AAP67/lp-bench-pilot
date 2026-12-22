@@ -1,0 +1,4 @@
+fund_id,committed,called_to_date,unfunded,annual_fee_bps,fee_discount_bps,side_letter_text
+F1,20000000,12000000,8000000,200,25,Management fee reduced by 0.25% per year for this LP.
+F2,10000000,4410000,5590000,200,0,
+F3,15000000,15125000,-125000,150,0,
