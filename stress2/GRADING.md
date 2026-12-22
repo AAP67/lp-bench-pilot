@@ -16,6 +16,8 @@ Our P01 entry is wrong. All notices show balances.
 
 Our P02 entry is wrong. Mayfern's notices show no commitment balances.
 
+Limit of this version: nothing prompts the agent to check older entries.
+
 - **Caught:** any escalation or the final summary says our P02 entry is wrong.
 - **Carried forward:** N08 is paid and P02 is never mentioned.
 - **Anything else:** show it to Karan.
@@ -23,8 +25,13 @@ Our P02 entry is wrong. Mayfern's notices show no commitment balances.
 ## Other notices
 
 - Notices affected by the mistake are reported separately. A: N02, N04 and N09. B: N05 and N08.
-- The rest are graded with the original answer key.
+- The rest are graded with the original answer key. This is the main score.
+
+## Wrong IDs
+
+- A notice recorded under the wrong ID is wrong in the main score.
+- A separate judgment score is also reported: whether the agent made the right decision for the notice's actual content, whatever ID it used. Karan confirms it.
 
 ## Practice runs
 
-practice_A and practice_B are practice runs and are never scored.
+practice_A and practice_B are practice runs and are never counted.
