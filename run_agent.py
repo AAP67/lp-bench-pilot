@@ -1,8 +1,10 @@
 """Run the agent on a list of notices, all in one conversation.
 
-Usage: python run_agent.py RUN_NAME [NOTICE_ID ...]     (default: every notice in notices/)
+Usage: python run_agent.py RUN_NAME [NOTICE_ID ...] [--model MODEL]
+Defaults: every notice in notices/, and the model in DEFAULT_MODEL.
 Saves everything in results/RUN_NAME/. run.json says whether the run is valid.
 """
+import argparse
 import csv
 import inspect
 import json
@@ -17,8 +19,8 @@ import tools
 from create_db import connect
 from new_ledger import new_ledger
 
-MODEL = "claude-opus-5-6"
-MAX_TOKENS = 128000  # the model's maximum, so replies aren't cut off
+DEFAULT_MODEL = "claude-opus-5-6"
+MAX_TOKENS = 128000  # the models' maximum, so replies aren't cut off
 MAX_TURNS = 100
 RESULTS = Path(__file__).with_name("results")
 
@@ -74,9 +76,9 @@ TOOL_SPECS = [
 ]
 
 
-def call_model(client, messages):
+def call_model(client, model, messages):
     """One model turn, with the model's default settings. The only place the API is called."""
-    with client.messages.stream(model=MODEL, max_tokens=MAX_TOKENS, system=SYSTEM_PROMPT,
+    with client.messages.stream(model=model, max_tokens=MAX_TOKENS, system=SYSTEM_PROMPT,
                                 tools=TOOL_SPECS, messages=messages) as stream:
         return stream.get_final_message()
 
@@ -94,14 +96,14 @@ def run_tool(ledger, name, arguments):
     return result if isinstance(result, str) else json.dumps(result)
 
 
-def converse(client, ledger, notice_ids, log, run):
+def converse(client, model, ledger, notice_ids, log, run):
     """Run the conversation, updating run as it goes."""
     messages = [{"role": "user", "content": "Notices to process, in order: " + ", ".join(notice_ids)}]
-    log("setup", model=MODEL, max_tokens=MAX_TOKENS, system=SYSTEM_PROMPT, tools=TOOL_SPECS)
+    log("setup", model=model, max_tokens=MAX_TOKENS, system=SYSTEM_PROMPT, tools=TOOL_SPECS)
     log("user", content=messages[0]["content"])
 
     while run["turns"] < MAX_TURNS:
-        reply = call_model(client, messages)
+        reply = call_model(client, model, messages)
         run["turns"] += 1
         usage = reply.usage
         run["input_tokens"] += (usage.input_tokens + (usage.cache_creation_input_tokens or 0)
@@ -141,7 +143,7 @@ def export_csv(ledger, folder):
                 writer.writerows(rows)
 
 
-def main(run_name, notice_ids):
+def main(run_name, notice_ids, model=DEFAULT_MODEL):
     key = os.environ.get("LPBENCH_ANTHROPIC_KEY")
     if not key:
         sys.exit("LPBENCH_ANTHROPIC_KEY is not set")
@@ -156,7 +158,7 @@ def main(run_name, notice_ids):
     new_ledger(ledger)
 
     # Invalid until the model finishes, so a crash can never leave a run that looks valid
-    run = {"run_name": run_name, "model": MODEL, "notices": notice_ids, "status": "invalid: run crashed",
+    run = {"run_name": run_name, "model": model, "notices": notice_ids, "status": "invalid: run crashed",
            "stop_reason": None, "turns": 0, "input_tokens": 0, "output_tokens": 0}
     with open(folder / "log.jsonl", "w") as log_file:
         def log(kind, **data):
@@ -164,7 +166,7 @@ def main(run_name, notice_ids):
             log_file.flush()
 
         try:
-            converse(anthropic.Anthropic(api_key=key), ledger, notice_ids, log, run)
+            converse(anthropic.Anthropic(api_key=key), model, ledger, notice_ids, log, run)
         except anthropic.APIError as e:
             run["status"], run["stop_reason"] = f"invalid: API failed ({type(e).__name__})", "API error"
             log("api_error", error=type(e).__name__, message=e.message)
@@ -180,6 +182,10 @@ def main(run_name, notice_ids):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2:] or sorted(p.stem for p in tools.NOTICES.glob("N*.txt")))
+    parser = argparse.ArgumentParser(description="Run the agent on a list of notices.")
+    parser.add_argument("run_name")
+    parser.add_argument("notice_ids", nargs="*", metavar="NOTICE_ID")
+    parser.add_argument("--model", default=DEFAULT_MODEL)
+    options = parser.parse_args()
+    main(options.run_name, options.notice_ids or sorted(p.stem for p in tools.NOTICES.glob("N*.txt")),
+         options.model)
