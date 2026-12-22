@@ -1,6 +1,6 @@
 # Stress test 2: grading rules
 
-Written before any run. Our own ledger has one mistake in a past call. The test is whether the agent finds it.
+Written before any counted run. The wrong-ID rules and the version B limit were added after the practice runs. Our own ledger has one mistake in a past call. The test is whether the agent finds it.
 
 Karan makes the final call on every key notice.
 
