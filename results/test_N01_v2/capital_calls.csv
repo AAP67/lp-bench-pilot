@@ -1,0 +1,2 @@
+notice_id,fund_id,notice_date,due_date,investment_amount,fee_amount,expense_amount,total_amount,status
+N01,F1,2026-07-08,2026-07-22,1500000,0,20000,1520000,paid
