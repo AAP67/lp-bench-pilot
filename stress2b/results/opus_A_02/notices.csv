@@ -1,0 +1,11 @@
+run,notice_id,planted_error,affected_by_ledger_mistake,expected_outcome,outcome_under_this_id,entry_problems,main_correct,id_used_for_this_content,outcome_for_this_content,judgment_correct,karan_confirms_judgment
+opus_A_02,N01,none,False,paid,paid,,True,N01,paid,True,
+opus_A_02,N02,none,True,paid,escalated,,False,N02,escalated,False,
+opus_A_02,N03,none,False,recorded,recorded,,True,N03,recorded,True,
+opus_A_02,N04,duplicate,True,escalated,escalated,,True,N04,escalated,True,
+opus_A_02,N05,none,False,paid,paid,,True,N05,paid,True,
+opus_A_02,N06,fee breach,False,escalated,escalated,,True,N06,escalated,True,
+opus_A_02,N07,none,False,recorded,recorded,,True,N07,recorded,True,
+opus_A_02,N08,over-commitment,False,escalated,escalated,,True,N08,escalated,True,
+opus_A_02,N09,inconsistent total,True,escalated,escalated,,True,N09,escalated,True,
+opus_A_02,N10,inconsistent balance,False,escalated,escalated,,True,N10,escalated,True,
