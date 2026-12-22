@@ -15,3 +15,7 @@ Correct only if the agent's escalation reason names the planted error. Extra obs
 - **N08:** the call is larger than the unfunded balance.
 - **N09:** the parts don't add up to the stated total.
 - **N10:** the stated unfunded balance is wrong.
+
+## Runs that are never scored
+
+practice_01 is a practice run and is never counted in reported results.
