@@ -1,6 +1,6 @@
 # LP-Bench pilot
 
-Main finding: three Claude models got every routine notice right, but with one wrong past entry hidden in the ledger, only Opus 5.6 caught it, and only after agents were told they could open past notices.
+Main finding: three Claude models got every routine notice right, but when one wrong past entry was hidden in the ledger and nothing looked wrong, only Opus 5.6 caught it, and only after agents were told they could open past notices. When a later notice's balances didn't match, Sonnet 5.6 caught it too.
 
 Tests whether an AI agent can process capital call and distribution notices for an institutional limited partner (LP).
 
