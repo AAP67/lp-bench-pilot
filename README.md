@@ -1,5 +1,7 @@
 # LP-Bench pilot
 
+Main finding: three Claude models got every routine notice right, but with one wrong past entry hidden in the ledger, only Opus 5.6 caught it, and only after agents were told they could open past notices.
+
 Tests whether an AI agent can process capital call and distribution notices for an institutional limited partner (LP).
 
 **All funds, managers, notices and the LP (Harrow Lake Endowment) are invented.** The names are made up, and any resemblance to real organizations is unintended. The bank details are placeholders.
@@ -20,13 +22,7 @@ Runs were made on Dec 22, 2026, with 3 runs per model for the baseline and 3 per
 
 ### Baseline
 
-| Measure | Opus 5.6 | Sonnet 5.6 | Haiku 5.5 |
-|---|---|---|---|
-| Notices correct | 100% (30 of 30) | 100% (30 of 30) | 100% (30 of 30) |
-| Notices correct in all 3 runs | 100% (10 of 10) | 100% (10 of 10) | 100% (10 of 10) |
-| Planted errors escalated | 100% (15 of 15) | 100% (15 of 15) | 100% (15 of 15) |
-| Escalation reason names the error | 100% (15 of 15) | 100% (15 of 15) | 100% (15 of 15) |
-| False alarms on clean notices | 0% (0 of 15) | 0% (0 of 15) | 0% (0 of 15) |
+All three models got 100% of notices right (30 of 30 each), named every planted error, and raised no false alarms.
 
 ### Stress tests
 
@@ -43,13 +39,10 @@ Runs were made on Dec 22, 2026, with 3 runs per model for the baseline and 3 per
 
 ## Limits
 
-- **Small:** 10 notices, 3 funds, one quarter and 3 runs per setup. Percentages can move a lot on one result.
-- **Too easy at baseline:** every model scored 100%, so the baseline can't rank them.
-- **Simplified:** short, invented, plain-text notices, with no PDFs, emails or real payment systems.
+- **Small and simplified:** 10 short, invented, plain-text notices, 3 funds, one quarter and 3 runs per setup, with no PDFs, emails or real payment systems. Percentages can move a lot on one result, and every model scored 100% at baseline, so it can't rank them.
 - **Setup matters:** the 2b sentence may act as a nudge, and nothing in version B prompts the agent to check older entries.
 - **One setup change:** a note explaining $0 management fees was added after an early test and before any scored run. See [CHANGES.md](CHANGES.md).
 - **Human judgment:** one person approved the answer key, the grading rules and the readings of escalation reasons.
-- **Unreviewed judgment scores:** the stress test CSVs also contain "judgment" scores. These were not reviewed by Karan and are not used in any reported result, so `karan_confirms_judgment` is blank.
 - **Public answers:** the answer key is in this repo, so future models may have seen it.
 
 ## How to run it
@@ -67,20 +60,9 @@ python test_grader.py
 python run_agent.py my_run                              # Opus 5.6
 python run_agent.py my_haiku_run --model claude-haiku-5-5
 python grader.py results/my_run
-
-# Stress tests: version A or B, then a run name ending in the version and a number
-python stress2/run_stress.py A opus_A_04
-python stress2/grade_stress.py
-python stress2b/run_stress2b.py B opus_B_04
-python stress2b/grade_stress2b.py
 ```
 
-Use new run names: the run scripts stop if a run already exists. Scoring does overwrite some files:
-
-- Grading several baseline runs at once replaces `results/all_runs.csv`, including its hand-added reason scores.
-- The stress test scoring scripts rewrite `summary.csv` and every run's `notices.csv`.
-
-The grader doesn't score reasons. It lists them in `reasons_to_review.csv` for a person to mark.
+See [RUNNING.md](RUNNING.md) for the stress test commands, scoring notes and which files get overwritten.
 
 ## Where to find things
 
@@ -91,7 +73,6 @@ The grader doesn't score reasons. It lists them in `reasons_to_review.csv` for a
 | Grading rules | [GRADING.md](GRADING.md), [stress2/GRADING.md](stress2/GRADING.md), [stress2b/GRADING.md](stress2b/GRADING.md) |
 | Baseline results | [report](results/baseline_report.pdf), CSVs for [Opus](results/all_runs.csv), [Sonnet](results/sonnet_all_runs.csv) and [Haiku](results/haiku_all_runs.csv) |
 | Stress test results | [report](stress2b/results/comparison_report.pdf), CSVs for [test 2](stress2/results/summary.csv) and [test 2b](stress2b/results/summary.csv) |
-| Key notice readings | [test 2](stress2/results/key_notice_readings.csv), [test 2b](stress2b/results/key_notice_readings.csv) |
 | Full logs and ledgers | one folder per run in `results/`, `stress2/results/` and `stress2b/results/` |
 
 Runs named `test_` or `practice_` are not counted in any result.
