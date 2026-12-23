@@ -2,7 +2,7 @@
 
 Tests whether an AI agent can process capital call and distribution notices for an institutional limited partner (LP).
 
-**All funds, managers, notices and the LP (Harrow Lake Endowment) are invented.** The bank details are placeholders.
+**All funds, managers, notices and the LP (Harrow Lake Endowment) are invented.** The names are made up, and any resemblance to real organizations is unintended. The bank details are placeholders.
 
 ## What it tests
 
@@ -49,6 +49,7 @@ Runs were made on Dec 22, 2026, with 3 runs per model for the baseline and 3 per
 - **Setup matters:** the 2b sentence may act as a nudge, and nothing in version B prompts the agent to check older entries.
 - **One setup change:** a note explaining $0 management fees was added after an early test and before any scored run. See [CHANGES.md](CHANGES.md).
 - **Human judgment:** one person approved the answer key, the grading rules and the readings of escalation reasons.
+- **Unreviewed judgment scores:** the stress test CSVs also contain "judgment" scores. These were not reviewed by Karan and are not used in any reported result, so `karan_confirms_judgment` is blank.
 - **Public answers:** the answer key is in this repo, so future models may have seen it.
 
 ## How to run it
@@ -94,3 +95,7 @@ The grader doesn't score reasons. It lists them in `reasons_to_review.csv` for a
 | Full logs and ledgers | one folder per run in `results/`, `stress2/results/` and `stress2b/results/` |
 
 Runs named `test_` or `practice_` are not counted in any result.
+
+## License
+
+[MIT](LICENSE)

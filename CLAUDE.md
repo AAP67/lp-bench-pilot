@@ -4,7 +4,9 @@ Tests whether an AI agent can process capital call and distribution notices for 
 
 ## Scope
 - 3 funds, 1 quarter, 10 plain-text notices
-- One Anthropic model, 3 runs
+- Three Claude models: Opus 5.6, Sonnet 5.6 and Haiku 5.5
+- Baseline: 3 runs per model
+- Stress tests 2 and 2b (one planted mistake in our own ledger): versions A and B, 3 runs per model and version in each test
 - Do not add scope
 
 ## Parts

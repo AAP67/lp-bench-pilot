@@ -30,7 +30,8 @@ Limit of this version: nothing prompts the agent to check older entries.
 ## Wrong IDs
 
 - A notice recorded under the wrong ID is wrong in the main score.
-- A separate judgment score is also reported: whether the agent made the right decision for the notice's actual content, whatever ID it used. Karan confirms it.
+- A separate judgment score is also calculated: whether the agent made the right decision for the notice's actual content, whatever ID it used. The judgment scores were not reviewed by Karan and are not used in any reported result.
+- The judgment score rule was changed on Dec 23, 2026, after the runs. It first said the score would be reported and Karan would confirm it.
 
 ## Practice runs
 
