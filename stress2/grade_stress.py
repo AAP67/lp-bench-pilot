@@ -3,7 +3,8 @@
 Usage: python stress2/grade_stress.py     (every run in stress2/results/ except the practice runs)
 
 Saves notices.csv in each run's folder and summary.csv in stress2/results/. The key notices are not
-scored here: Karan reads those. The judgment score is a first reading for Karan to confirm.
+scored here: Karan reads those. The judgment scores were not reviewed by Karan and are not used in
+any reported result.
 """
 import json
 import sys
